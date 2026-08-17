@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saurabh Yadaw | Cinematic Video Editor</title>
+    <!-- Google Fonts: Oswald for huge cinematic display, Inter for UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Hero Scroll scrub container. Height maps to video duration -->
+    <section class="hero-scroll-container">
+        <div class="hero-sticky">
+            <!-- Canvas for scrub video -->
+            <canvas id="scroll-canvas"></canvas>
+            
+            <!-- Cinematic grading/grain overlay -->
+            <div class="cinematic-overlay"></div>
+            
+            <div class="hero-content-layer">
+                <nav class="main-nav reveal-onload">
+                    <div class="logo">SY</div>
+                    <div class="nav-links">
+                        <a href="#home">HOME</a>
+                        <a href="#about">ABOUT</a>
+                        <a href="#work">WORK</a>
+                        <a href="#services">SERVICES</a>
+                        <a href="#contact">CONTACT</a>
+                    </div>
+                </nav>
+
+                <div class="hero-text-wrapper reveal-onload-delay">
+                    <h1 class="hero-title">
+                        CINEMATIC<br>
+                        <span class="electric-blue">VIDEO EDITOR</span>
+                    </h1>
+                    
+                    <div class="hero-meta">
+                        EDITOR <span class="dot">&bull;</span> CINEMATOGRAPHER <span class="dot">&bull;</span> AI VIDEO CREATOR
+                    </div>
+                    
+                    <p class="hero-desc">
+                        Crafting cinematic visuals, precise edits and AI-powered stories.
+                    </p>
+
+                    <div class="cta-group">
+                        <a href="#work" class="hero-cta">VIEW MY WORK &rarr;</a>
+                        <a href="resume.PNG" target="_blank" class="hero-cta outline-cta">VIEW RESUME</a>
+                    </div>
+                </div>
+
+                <div class="scroll-indicator reveal-onload-delay">
+                    SCROLL TO EXPLORE
+                    <div class="scroll-line"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regular page flow starts here, immediately following the hero -->
+    <main class="page-content">
+        
+        <!-- ABOUT SECTION -->
+        <section id="about" class="about-section">
+            <div class="section-container">
+                <div class="about-grid">
+                    <div class="about-left reveal">
+                        <div class="vertical-label">ABOUT / 01</div>
+                    </div>
+                    <div class="about-right">
+                        <h2 class="section-title reveal">
+                            I CREATE<br>
+                            <span class="electric-blue">VISUAL STORIES</span><br>
+                            THAT STAY.
+                        </h2>
+                        <p class="about-desc reveal delay-1">
+                            I create cinematic edits, visual identities and AI-powered video experiences designed to make brands, creators and stories feel unforgettable.
+                        </p>
+                        <div class="about-tags reveal delay-2">
+                            <span class="tag">EDITOR</span>
+                            <span class="tag">CINEMATOGRAPHER</span>
+                            <span class="tag">AI VIDEO CREATOR</span>
+                        </div>
+                        
+                        <div class="stats-grid reveal delay-3">
+                            <div class="stat-item">
+                                <span class="stat-number">3+</span>
+                                <span class="stat-label">YEARS EXPERIENCE</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">100+</span>
+                                <span class="stat-label">PROJECTS DELIVERED</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">AI+</span>
+                                <span class="stat-label">CREATIVE EDITING</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">360&deg;</span>
+                                <span class="stat-label">END-TO-END WORKFLOW</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Inline image removed as it is now the background -->
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services" class="services-section">
+            <div class="section-container">
+                <h2 class="section-title reveal">WHAT I<br>CREATE</h2>
+                
+                <div class="services-list">
+                    <div class="service-item reveal">
+                        <span class="service-num">01 —</span>
+                        <h3 class="service-name">VIDEO EDITING</h3>
+                        <div class="service-indicator"></div>
+                    </div>
+                    <div class="service-item reveal">
+                        <span class="service-num">02 —</span>
+                        <h3 class="service-name">CINEMATOGRAPHY</h3>
+                        <div class="service-indicator"></div>
+                    </div>
+                    <div class="service-item reveal">
+                        <span class="service-num">03 —</span>
+                        <h3 class="service-name">AI VIDEO CREATION</h3>
+                        <div class="service-indicator"></div>
+                    </div>
+                    <div class="service-item reveal">
+                        <span class="service-num">04 —</span>
+                        <h3 class="service-name">COLOR GRADING</h3>
+                        <div class="service-indicator"></div>
+                    </div>
+                    <div class="service-item reveal">
+                        <span class="service-num">05 —</span>
+                        <h3 class="service-name">HIGH-CONVERTING META ADS</h3>
+                        <div class="service-indicator"></div>
+                    </div>
+                    <div class="service-item reveal">
+                        <span class="service-num">06 —</span>
+                        <h3 class="service-name">VISUAL STORYTELLING</h3>
+                        <div class="service-indicator"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SELECTED WORK SECTION -->
+        <section id="work" class="work-section">
+            <div class="section-container">
+                <h2 class="section-title reveal">SELECTED<br>WORK</h2>
+                
+                <div class="work-grid">
+                    <div class="work-card large-card short-form reveal">
+                        <div class="work-image-wrapper">
+                            <video src="Rathi%20Build%20mart%20AI%20video.MOV" autoplay muted loop playsinline></video>
+                            <button class="audio-toggle" aria-label="Toggle Audio">🔇</button>
+                            <div class="work-overlay"><a href="#">VIEW PROJECT &rarr;</a></div>
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">RATHI BUILD MART</h3>
+                            <p class="work-category">AI COMMERCIAL • 2025</p>
+                        </div>
+                    </div>
+                    
+                    <div class="work-card offset-card short-form reveal">
+                        <div class="work-image-wrapper">
+                            <video src="Bike%20opening.MOV" autoplay muted loop playsinline></video>
+                            <button class="audio-toggle" aria-label="Toggle Audio">🔇</button>
+                            <div class="work-overlay"><a href="#">VIEW PROJECT &rarr;</a></div>
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">BIKE OPENING SEQUENCE</h3>
+                            <p class="work-category">BRAND FILM • 2025</p>
+                        </div>
+                    </div>
+
+                    <div class="work-card full-card reveal">
+                        <div class="work-image-wrapper">
+                            <video src="Ice%20bath%20by%20manish.MP4" autoplay muted loop playsinline class="rotated-video"></video>
+                            <button class="audio-toggle" aria-label="Toggle Audio">🔇</button>
+                            <div class="work-overlay"><a href="#">VIEW PROJECT &rarr;</a></div>
+                        </div>
+                        <div class="work-info">
+                            <h3 class="work-title">ICE BATH CHALLENGE</h3>
+                            <p class="work-category">CREATOR CONTENT • 2025</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="drive-link-wrapper reveal">
+                    <a href="https://drive.google.com/drive/folders/1zjEjNo6rS-p7ld9QjJJ7_Uqwh3dDtLCv" target="_blank" class="drive-btn">
+                        <span class="btn-text">EXPLORE FULL ARCHIVE (GOOGLE DRIVE)</span>
+                        <span class="btn-icon">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS SECTION -->
+        <section id="testimonials" class="testimonials-section">
+            <div class="section-container">
+                <h2 class="section-title reveal">CLIENT<br>FEEDBACK</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card reveal">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">"Saurabh understood exactly what we wanted for our brand campaign. The editing was crisp, fast-paced, and perfectly matched our energy. Our reel engagement skyrocketed!"</p>
+                        <div class="testimonial-author">
+                            <h4>Rohan Sharma</h4>
+                            <span>Founder, Fitness Brand</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card reveal delay-1">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">"I've worked with many editors, but Saurabh's sense of storytelling is unmatched. He doesn't just cut clips together; he builds a narrative that keeps the audience hooked."</p>
+                        <div class="testimonial-author">
+                            <h4>Anjali Desai</h4>
+                            <span>Content Creator</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card reveal delay-2">
+                        <div class="quote-icon">"</div>
+                        <p class="testimonial-text">"The AI elements he integrated into our commercial gave it a massive premium feel. He delivers Hollywood-level cinematic quality right on time. Highly recommended!"</p>
+                        <div class="testimonial-author">
+                            <h4>Vikram Singh</h4>
+                            <span>Marketing Director</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CINEMATIC PROCESS SECTION -->
+        <section class="process-section">
+            <div class="section-container">
+                <h2 class="section-title reveal">FROM IDEA<br>TO FINAL FRAME</h2>
+                
+                <div class="process-steps reveal">
+                    <div class="process-line"></div>
+                    <div class="step reveal">
+                        <div class="step-num">01</div>
+                        <div class="step-dot"></div>
+                        <div class="step-title">CONCEPT</div>
+                    </div>
+                    <div class="step reveal delay-1">
+                        <div class="step-num">02</div>
+                        <div class="step-dot"></div>
+                        <div class="step-title">STORY</div>
+                    </div>
+                    <div class="step reveal delay-2">
+                        <div class="step-num">03</div>
+                        <div class="step-dot"></div>
+                        <div class="step-title">EDIT</div>
+                    </div>
+                    <div class="step reveal delay-3">
+                        <div class="step-num">04</div>
+                        <div class="step-dot"></div>
+                        <div class="step-title">COLOR</div>
+                    </div>
+                    <div class="step reveal delay-4">
+                        <div class="step-num">05</div>
+                        <div class="step-dot"></div>
+                        <div class="step-title">FINAL FRAME</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS / TOOLS SECTION -->
+        <section class="tools-section">
+            <div class="section-container">
+                <h2 class="section-title reveal">TOOLS I USE</h2>
+                <div class="tools-grid reveal delay-1">
+                    <div class="tool-item">
+                        <span class="tool-name">Premiere Pro</span>
+                        <img src="premiere%20pro.jpg" alt="Premiere Pro" class="tool-logo">
+                    </div>
+                    <div class="tool-item">
+                        <span class="tool-name">After Effects</span>
+                        <img src="after%20effect.jpg" alt="After Effects" class="tool-logo">
+                    </div>
+                    <div class="tool-item">
+                        <span class="tool-name">DaVinci Resolve</span>
+                        <img src="davinci.jpg" alt="DaVinci Resolve" class="tool-logo">
+                    </div>
+                    <div class="tool-item">
+                        <span class="tool-name">Photoshop</span>
+                        <img src="photoshop.jpg" alt="Photoshop" class="tool-logo">
+                    </div>
+                    <div class="tool-item">
+                        <span class="tool-name">Capcut</span>
+                        <img src="capcut.jpg" alt="Capcut" class="tool-logo">
+                    </div>
+                    <div class="tool-item">
+                        <span class="tool-name">AI Video Tools</span>
+                        <img src="AI.jpg" alt="AI Video Tools" class="tool-logo">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="contact-section">
+            <div class="contact-glow"></div>
+            <div class="section-container center-text">
+                <h2 class="massive-title reveal">LET'S CREATE<br>SOMETHING<br>CINEMATIC.</h2>
+                <p class="contact-desc reveal delay-1">Have a story, brand or idea that deserves to be seen differently?</p>
+                <div class="reveal delay-2">
+                    <a href="https://wa.me/916267458029?text=Hi%20Saurabh,%20I%20would%20like%20to%20start%20a%20project!" target="_blank" class="contact-cta">START A PROJECT &rarr;</a>
+                    <p style="margin-top: 20px; font-size: 1.2rem; color: var(--text-muted); font-family: var(--font-display); letter-spacing: 2px;">+91 6267458029</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo">SY</div>
+                    <p class="footer-title">CINEMATIC VIDEO EDITOR</p>
+                    <p class="footer-meta">EDITOR &bull; CINEMATOGRAPHER &bull; AI VIDEO CREATOR</p>
+                </div>
+                
+                <div class="footer-links-group">
+                    <div class="footer-nav">
+                        <a href="#home">HOME</a>
+                        <a href="#about">ABOUT</a>
+                        <a href="#work">WORK</a>
+                        <a href="#services">SERVICES</a>
+                        <a href="#contact">CONTACT</a>
+                    </div>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/saurabh_yadaw02?igsh=aTcxbmoyNGR0aDVx&utm_source=qr" target="_blank">INSTAGRAM</a>
+                        <a href="#">LINKEDIN</a>
+                        <a href="https://youtube.com/@theasliyatra02?si=iBgb4SENLw81zTx3" target="_blank">YOUTUBE</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Saurabh Yadaw. ALL RIGHTS RESERVED.</p>
+                <a href="#" class="back-to-top">BACK TO TOP &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Inline Audio Toggle Logic to prevent caching issues
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll('.audio-toggle').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const video = btn.parentElement.querySelector('video');
+                    if (video) {
+                        video.muted = !video.muted;
+                        if (!video.muted) {
+                            video.volume = 1.0;
+                            // Ensure the browser allows it to continue playing after unmuting
+                            let playPromise = video.play();
+                            if (playPromise !== undefined) {
+                                playPromise.catch(error => console.log("Audio playback prevented:", error));
+                            }
+                        }
+                        btn.innerHTML = video.muted ? '🔇' : '🔊';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
