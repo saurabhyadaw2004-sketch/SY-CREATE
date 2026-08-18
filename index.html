@@ -161,7 +161,7 @@
                         <div class="work-image-wrapper">
                             <video src="Rathi%20Build%20mart%20AI%20video.MOV" autoplay muted loop playsinline></video>
                             <button class="audio-toggle" aria-label="Toggle Audio">🔇</button>
-                            <div class="work-overlay"><a href="#">VIEW PROJECT &rarr;</a></div>
+                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">VIEW PROJECT &rarr;</a></div>
                         </div>
                         <div class="work-info">
                             <h3 class="work-title">RATHI BUILD MART</h3>
@@ -173,7 +173,7 @@
                         <div class="work-image-wrapper">
                             <video src="Bike%20opening.MOV" autoplay muted loop playsinline></video>
                             <button class="audio-toggle" aria-label="Toggle Audio">🔇</button>
-                            <div class="work-overlay"><a href="#">VIEW PROJECT &rarr;</a></div>
+                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">VIEW PROJECT &rarr;</a></div>
                         </div>
                         <div class="work-info">
                             <h3 class="work-title">BIKE OPENING SEQUENCE</h3>
@@ -185,7 +185,7 @@
                         <div class="work-image-wrapper">
                             <video src="Ice%20bath%20by%20manish.MP4" autoplay muted loop playsinline class="rotated-video"></video>
                             <button class="audio-toggle" aria-label="Toggle Audio">🔇</button>
-                            <div class="work-overlay"><a href="#">VIEW PROJECT &rarr;</a></div>
+                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">VIEW PROJECT &rarr;</a></div>
                         </div>
                         <div class="work-info">
                             <h3 class="work-title">ICE BATH CHALLENGE</h3>
@@ -314,6 +314,7 @@
                 <div class="reveal delay-2">
                     <a href="https://wa.me/916267458029?text=Hi%20Saurabh,%20I%20would%20like%20to%20start%20a%20project!" target="_blank" class="contact-cta">START A PROJECT &rarr;</a>
                     <p style="margin-top: 20px; font-size: 1.2rem; color: var(--text-muted); font-family: var(--font-display); letter-spacing: 2px;">+91 6267458029</p>
+                    <p style="margin-top: 5px; font-size: 1.2rem; color: var(--text-muted); font-family: var(--font-display); letter-spacing: 2px;"><a href="mailto:saurabhyadaw002@gmail.com" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--blue-electric)'" onmouseout="this.style.color='inherit'">saurabhyadaw002@gmail.com</a></p>
                 </div>
             </div>
         </section>
@@ -339,6 +340,7 @@
                         <a href="#contact">CONTACT</a>
                     </div>
                     <div class="footer-social">
+                        <a href="mailto:saurabhyadaw002@gmail.com">EMAIL</a>
                         <a href="https://www.instagram.com/saurabh_yadaw02?igsh=aTcxbmoyNGR0aDVx&utm_source=qr" target="_blank">INSTAGRAM</a>
                         <a href="#">LINKEDIN</a>
                         <a href="https://youtube.com/@theasliyatra02?si=iBgb4SENLw81zTx3" target="_blank">YOUTUBE</a>
@@ -355,7 +357,7 @@
 
     <script src="script.js"></script>
     <script>
-        // Inline Audio Toggle Logic to prevent caching issues
+        // Inline Audio Toggle Logic
         document.addEventListener("DOMContentLoaded", () => {
             document.querySelectorAll('.audio-toggle').forEach(btn => {
                 btn.addEventListener('click', (e) => {
@@ -366,7 +368,6 @@
                         video.muted = !video.muted;
                         if (!video.muted) {
                             video.volume = 1.0;
-                            // Ensure the browser allows it to continue playing after unmuting
                             let playPromise = video.play();
                             if (playPromise !== undefined) {
                                 playPromise.catch(error => console.log("Audio playback prevented:", error));
@@ -376,6 +377,45 @@
                     }
                 });
             });
+        });
+
+        // Premium Fullscreen Playback feature
+        function playFullscreen(btn, event) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            const video = btn.closest('.work-image-wrapper').querySelector('video');
+            if (video) {
+                video.muted = false; // Always unmute for fullscreen
+                video.currentTime = 0; // Start from beginning
+                video.volume = 1.0;
+                
+                // Request Fullscreen
+                if (video.requestFullscreen) {
+                    video.requestFullscreen();
+                } else if (video.webkitRequestFullscreen) { /* Safari */
+                    video.webkitRequestFullscreen();
+                } else if (video.msRequestFullscreen) { /* IE11 */
+                    video.msRequestFullscreen();
+                }
+                
+                video.play();
+                
+                // Update audio toggle button state
+                const toggle = btn.closest('.work-image-wrapper').querySelector('.audio-toggle');
+                if (toggle) toggle.innerHTML = '🔊';
+            }
+        }
+
+        // Mute video if they exit fullscreen
+        document.addEventListener('fullscreenchange', (e) => {
+            if (!document.fullscreenElement) {
+                document.querySelectorAll('.work-image-wrapper video').forEach(v => {
+                    v.muted = true;
+                    const toggle = v.parentElement.querySelector('.audio-toggle');
+                    if (toggle) toggle.innerHTML = '🔇';
+                });
+            }
         });
     </script>
 </body>

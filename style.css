@@ -1037,8 +1037,17 @@ ANIMATIONS & REVEALS
 /* RESPONSIVE */
 @media (max-width: 900px) {
     /* Typography & Hero */
-    .hero-title { font-size: clamp(3.5rem, 12vw, 5rem); }
-    .nav-links { display: none; }
+    .hero-title { font-size: clamp(3rem, 10vw, 4.5rem); }
+    
+    /* Navigation - Ensure it's accessible */
+    .main-nav { flex-direction: column; gap: 15px; }
+    .nav-links { 
+        display: flex; 
+        flex-wrap: wrap; 
+        justify-content: center; 
+        gap: 15px; 
+        font-size: 0.85rem; 
+    }
     
     /* Layouts */
     .about-grid { 
@@ -1051,13 +1060,14 @@ ANIMATIONS & REVEALS
         margin-bottom: 20px; 
     }
     
+    /* Stats Grid - Keep 2 columns on small screens instead of 1 */
     .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 20px;
         margin-top: 30px;
         padding-top: 30px;
     }
-    .stat-number { font-size: 2.5rem; }
+    .stat-number { font-size: 2.2rem; }
 
     .work-grid { 
         grid-template-columns: 1fr; 
@@ -1083,6 +1093,11 @@ ANIMATIONS & REVEALS
         padding: 0; 
     }
 
+    /* Force Audio Toggle to be visible on touch screens */
+    .audio-toggle {
+        opacity: 1 !important;
+    }
+
     /* Footer */
     .footer-top {
         flex-direction: column;
@@ -1101,12 +1116,29 @@ ANIMATIONS & REVEALS
 }
 
 @media (max-width: 480px) {
+    /* Padding Adjustments */
     .section-container { padding: 40px 15px; }
     .hero-nav { padding: 20px 15px; }
     
+    /* Typography */
+    .hero-title { font-size: 3rem; }
     .massive-title { font-size: 2.5rem; }
+    
+    /* Hero Buttons */
+    .cta-group {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    .hero-cta {
+        text-align: center;
+        padding: 12px 25px;
+    }
+    
     .contact-cta {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
         padding: 12px 25px;
     }
     
